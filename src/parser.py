@@ -112,8 +112,10 @@ def create_parser() -> Lark:
     """Создаёт экземпляр парсера Lark для варианта 10."""
     return Lark(GRAMMAR, parser="lalr", maybe_placeholders=False)
 
-
-def parse_configuration(source: str, parser: Lark | None = None) -> list[EntryItem]:
+def parse_configuration(
+    source: str,
+    parser: Lark | None = None,
+) -> list[EntryItem]:
     """Разбирает исходный текст конфигурации и возвращает список узлов AST."""
     active_parser = parser or create_parser()
     try:
